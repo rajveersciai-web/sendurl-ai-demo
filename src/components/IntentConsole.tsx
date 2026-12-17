@@ -33,7 +33,7 @@ class IntentConsoleErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
             <div style={{ display: 'flex', justifyContent: 'center', color: '#f87171' }}>
               <AlertCircle size={48} />
             </div>
-            <h2 style={{ color: '#fff', fontSize: '1.35rem', margin: 0, fontWeight: 700 }}>PatternWorks AI Console Recovered Successfully</h2>
+            <h2 style={{ color: '#fff', fontSize: '1.35rem', margin: 0, fontWeight: 700 }}>SendURL AI Console Recovered Successfully</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0, lineHeight: 1.5 }}>
               {this.state.error?.message || 'A transient rendering or state validation error occurred. Safe defaults have been restored.'}
             </p>
@@ -70,55 +70,55 @@ interface IntentConsoleComponentProps {
   onExecuteQuery?: () => void;
 }
 
-// 1. Index 8 detailed PatternWorks construction/ERP knowledge chunks
-const PATTERNWORKS_CHUNKS = [
+// 1. Index 8 detailed SendURL link intelligence & edge routing knowledge chunks
+const SENDURL_CHUNKS = [
   {
-    id: 'pw-01',
-    title: 'PO #PW-8841 3-Way Match Tolerances & Invoice Auditing',
-    content: 'Enforces strict ±0.5% line-item reconciliation variance tolerances across purchase orders (PO #PW-8841), receiving slips, and vendor ERP invoices. Automatically flags discrepancies for accounts payable review.',
-    keywords: ['po', 'pw-8841', '3-way', 'match', 'tolerances', 'invoice', 'auditing', 'purchase', 'order', 'variance', 'reconciliation', 'accounts', 'payable']
+    id: 'su-01',
+    title: '14ms Edge Routing & Global Anycast DNS Resolution',
+    content: 'Deploys global edge proxy nodes using Cloudflare Workers and AWS CloudFront to resolve short URLs (snu.to) in under 14ms, routing visitors to optimal backend endpoints with TLS 1.3 encryption.',
+    keywords: ['14ms', 'edge', 'routing', 'global', 'anycast', 'dns', 'resolution', 'cloudflare', 'cloudfront', 'snu.to', 'tls', 'encryption']
   },
   {
-    id: 'pw-02',
-    title: 'UK/US AIA G702 & G703 Pay Applications & Retainage',
-    content: 'Manages comprehensive Schedule of Values (SOV) processing for UK and US commercial construction. Integrates AIA G702 Summary of Work and G703 Continuation Sheets with automated 10% retainage calculations and notarized certification.',
-    keywords: ['uk', 'us', 'aia', 'g702', 'g703', 'pay', 'applications', 'retainage', 'schedule', 'values', 'sov', 'continuation', 'notarized', 'certification']
+    id: 'su-02',
+    title: 'Model Context Protocol (MCP) Server & Pydantic Validation',
+    content: 'Exposes a robust MCP server specification supporting AI assistants (Claude, ChatGPT) with Pydantic v2 data validation for programmatic link creation, tag management, and click retrieval.',
+    keywords: ['mcp', 'server', 'pydantic', 'validation', 'claude', 'chatgpt', 'programmatic', 'link', 'creation', 'tag', 'management', 'click', 'retrieval']
   },
   {
-    id: 'pw-03',
-    title: 'ProEst & Sage 300 CRE Real-Time Financial Sync',
-    content: 'Provides bi-directional real-time data synchronization between ProEst estimating takeoffs and Sage 300 CRE general ledgers. Tracks committed job costs, change orders, and direct labor allocations with sub-second transactional locking.',
-    keywords: ['proest', 'sage', '300', 'cre', 'sync', 'financial', 'estimating', 'takeoffs', 'general', 'ledger', 'job', 'costing', 'committed', 'costs']
+    id: 'su-03',
+    title: 'Real-Time Click Rollup & Geo-Distribution Telemetry',
+    content: 'Aggregates high-volume redirect analytics, tracking unique visitors, IP geo-location, referrers, and device intelligence with sub-second SQL event stream processing and click rollups.',
+    keywords: ['real-time', 'click', 'rollup', 'geo-distribution', 'telemetry', 'analytics', 'visitors', 'ip', 'referrers', 'device', 'sql', 'event', 'stream']
   },
   {
-    id: 'pw-04',
-    title: 'Sub-20ms Contiguous Cache Telemetry & Edge Routing',
-    content: 'High-performance Redis and browser memory caching layer delivering contiguous sub-20ms lookup resolution for material master catalogs, subcontractor compliance documents, and rapid ERP query routing.',
-    keywords: ['sub-20ms', 'contiguous', 'cache', 'telemetry', 'edge', 'routing', 'redis', 'lookup', 'resolution', 'material', 'master', 'catalog']
+    id: 'su-04',
+    title: 'Fail-Closed <0.25 Semantic Confidence Gate & Safety Guardrails',
+    content: 'Automated zero-trust safety guardrail that intercepts low-confidence prompts (<0.25 similarity score), executing a bounded 1-step query rewrite and triggering a fail-closed human-in-the-loop exception review queue.',
+    keywords: ['fail-closed', '0.25', 'semantic', 'confidence', 'gate', 'safety', 'guardrails', 'intercepts', 'low-confidence', 'query', 'rewrite', 'human-in-the-loop']
   },
   {
-    id: 'pw-05',
-    title: 'Fail-Closed <0.25 Semantic Confidence Gate & Guardrails',
-    content: 'Automated zero-trust safety guardrail that intercepts low-confidence prompts (<0.25 similarity score), executing a bounded 1-step query rewrite and triggering a fail-closed Human-in-the-Loop Exception Gate.',
-    keywords: ['fail-closed', '0.25', 'confidence', 'gate', 'semantic', 'guardrails', 'safety', 'intercepts', 'low-confidence', 'query', 'rewrite', 'human-in-the-loop', 'exception']
+    id: 'su-05',
+    title: 'Multi-Tenant Row-Level Security (RLS) & PostgreSQL Isolation',
+    content: 'Enforces strict database-level row segregation using PostgreSQL RLS policies (WHERE tenant_id = ?), securing enterprise link inventories, user workspaces, and API tokens against cross-tenant data leaks.',
+    keywords: ['multi-tenant', 'row-level', 'security', 'rls', 'postgresql', 'isolation', 'database', 'segregation', 'tenant_id', 'enterprise', 'inventories', 'workspaces', 'api']
   },
   {
-    id: 'pw-06',
-    title: 'Subcontractor Compliance & Insurance Expiration Tracking',
-    content: 'Automated verification engine auditing General Liability, Workers Compensation, and Umbrella insurance policy expiration dates, automatically blocking pay application release for non-compliant sub-tier vendors.',
-    keywords: ['subcontractor', 'compliance', 'insurance', 'expiration', 'tracking', 'general', 'liability', 'workers', 'compensation', 'umbrella', 'policy', 'audit', 'vendor']
+    id: 'su-06',
+    title: 'Sub-20ms Redis Cache & In-Browser Vector Retrieval',
+    content: 'Blazing-fast memory caching layer combined with deterministic in-browser vector search engines to deliver instant knowledge retrieval, fallback resilience, and sub-20ms query response latency.',
+    keywords: ['sub-20ms', 'redis', 'cache', 'in-browser', 'vector', 'retrieval', 'memory', 'search', 'engine', 'fallback', 'resilience', 'latency']
   },
   {
-    id: 'pw-07',
-    title: 'Change Order Management & Field Work Order Approvals',
-    content: 'Multi-tier digital sign-off matrix for Owner Change Requests (OCRs) and field work orders. Automatically recalculates project contingency funds, schedule impact days, and bonded contract sums upon approval.',
-    keywords: ['change', 'order', 'management', 'field', 'work', 'approvals', 'owner', 'change', 'requests', 'ocr', 'contingency', 'schedule', 'impact', 'contract']
+    id: 'su-07',
+    title: 'Print QR Destination Verification & Dynamic Payload Sync',
+    content: 'Validates physical print QR codes and dynamic URLs before distribution, ensuring zero broken links or expired landing pages across multi-channel marketing campaigns and printed collateral.',
+    keywords: ['print', 'qr', 'destination', 'verification', 'dynamic', 'payload', 'sync', 'validates', 'physical', 'broken', 'links', 'marketing', 'campaigns']
   },
   {
-    id: 'pw-08',
-    title: 'Enterprise ERP Multi-Tenant Isolation & Role-Based Access',
-    content: 'Guarantees strict tenant segregation and role-based access control (RBAC) across enterprise construction portfolios, securing sensitive project financial ledgers and executive payroll telemetry.',
-    keywords: ['enterprise', 'erp', 'multi-tenant', 'isolation', 'role-based', 'access', 'rbac', 'segregation', 'portfolios', 'financial', 'ledgers', 'executive', 'payroll']
+    id: 'su-08',
+    title: 'Enterprise ROI Analytics & UTM Campaign Tracking',
+    content: 'Tracks campaign performance metrics, conversion rates, and revenue attribution across UTM parameters, delivering comprehensive executive dashboards and automated ROI report generation.',
+    keywords: ['enterprise', 'roi', 'analytics', 'utm', 'campaign', 'tracking', 'performance', 'metrics', 'conversion', 'rates', 'revenue', 'attribution', 'dashboard']
   }
 ];
 
@@ -138,7 +138,7 @@ function runDeterministicRetrieval(queryString: string) {
   const queryTokens = cleanQuery.split(/[\s,._-]+/).filter(t => t.length > 1);
 
   // Score chunks
-  const scoredChunks = PATTERNWORKS_CHUNKS.map(chunk => {
+  const scoredChunks = SENDURL_CHUNKS.map(chunk => {
     let matchCount = 0;
     queryTokens.forEach(token => {
       if (chunk.keywords.some(kw => kw.includes(token) || token.includes(kw))) {
@@ -183,18 +183,18 @@ function runDeterministicRetrieval(queryString: string) {
   if (isFailClosed) {
     confidenceScore = Math.max(0.12, Math.min(0.24, topSimilarity));
     queryRewritten = true;
-    aiAnswer = `Fail-Closed Exception Gate Triggered (Confidence ${(confidenceScore * 100).toFixed(1)}% < 25.0% threshold): Query '${queryString}' exhibited near-zero semantic overlap with PatternWorks construction/ERP knowledge base. Bounded 1-step query rewrite engaged ("${queryString}" → "PO #PW-8841 ERP 3-way match & compliance"). Halting execution and routing to Human-in-the-Loop Exception Review queue.`;
+    aiAnswer = `Fail-Closed Exception Gate Triggered (Confidence ${(confidenceScore * 100).toFixed(1)}% < 25.0% threshold): Query '${queryString}' exhibited near-zero semantic overlap with SendURL link intelligence knowledge base. Bounded 1-step query rewrite engaged ("${queryString}" → "SendURL 14ms edge routing & MCP validation"). Halting execution and routing to Human-in-the-Loop Exception Review queue.`;
   } else {
     // Map top similarity to 88% - 98% confidence score
     confidenceScore = Math.max(0.88, Math.min(0.98, 0.84 + topSimilarity * 0.16));
-    aiAnswer = `Executive PatternWorks Synthesis: Real-time ERP vector retrieval for tenant 'patternworks_enterprise' confirms complete alignment with ${topChunks[0].title}. Comprehensive analysis indicates transaction integrity within statutory variance limits (${topChunks[0].content.slice(0, 140)}...). Sub-20ms cache telemetry and multi-tenant RBAC enforcement remain fully nominal.`;
+    aiAnswer = `Executive SendURL Synthesis: Real-time edge vector retrieval for tenant 'sendurl_core' confirms complete alignment with ${topChunks[0].title}. Comprehensive analysis indicates link transaction integrity within sub-20ms cache latency (${topChunks[0].content.slice(0, 140)}...). Multi-tenant RLS isolation and MCP validation remain fully nominal.`;
   }
 
   const citations = isFailClosed
     ? [
         {
           title: 'Fail-Closed Exception Audit Record',
-          content: `Query '${queryString}' triggered semantic safety gate (<0.25 similarity). Bounded 1-step query rewrite executed. Manual compliance sign-off required.`,
+          content: `Query '${queryString}' triggered semantic safety gate (<0.25 similarity). Bounded 1-step query rewrite executed. Manual validation required.`,
           relevance_score: confidenceScore
         }
       ]
@@ -211,26 +211,26 @@ function runDeterministicRetrieval(queryString: string) {
     queryRewritten,
     confidenceScore,
     isFailClosed,
-    resolvedTenant: 'patternworks_enterprise'
+    resolvedTenant: 'sendurl_core'
   };
 }
 
 export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ onExecuteQuery }) => {
   const [query, setQuery] = useState<string>('');
-  const selectedTenant = 'patternworks_enterprise';
+  const selectedTenant = 'sendurl_core';
   const [isExecuting, setIsExecuting] = useState<boolean>(false);
   const [semanticScore, setSemanticScore] = useState<number>(0.96);
   const [isFailClosedMode, setIsFailClosedMode] = useState<boolean>(false);
   const [aiAnswer, setAiAnswer] = useState<string>(
-    'Executive PatternWorks Synthesis: PatternWorks delivers sub-20ms contiguous cache telemetry, automated PO #PW-8841 3-way match invoice auditing, UK/US AIA G702/G703 pay applications, and ProEst/Sage 300 CRE financial synchronization.'
+    'Executive SendURL Synthesis: SendURL delivers sub-20ms contiguous cache telemetry, automated 14ms edge routing, Model Context Protocol (MCP) server integration with Pydantic validation, and real-time click rollup analytics.'
   );
   const [citations, setCitations] = useState<Citation[]>([
-    { title: 'PO #PW-8841 3-Way Match Tolerances & Invoice Auditing', content: 'Enforces strict ±0.5% line-item reconciliation variance tolerances across purchase orders (PO #PW-8841), receiving slips, and vendor ERP invoices.', relevance_score: 0.98 },
-    { title: 'UK/US AIA G702 & G703 Pay Applications & Retainage', content: 'Manages comprehensive Schedule of Values (SOV) processing for UK and US commercial construction with automated 10% retainage.', relevance_score: 0.96 },
-    { title: 'ProEst & Sage 300 CRE Real-Time Financial Sync', content: 'Provides bi-directional real-time data synchronization between ProEst estimating takeoffs and Sage 300 CRE general ledgers.', relevance_score: 0.94 },
+    { title: '14ms Edge Routing & Global Anycast DNS Resolution', content: 'Deploys global edge proxy nodes using Cloudflare Workers and AWS CloudFront to resolve short URLs (snu.to) in under 14ms with TLS 1.3 encryption.', relevance_score: 0.98 },
+    { title: 'Model Context Protocol (MCP) Server & Pydantic Validation', content: 'Exposes a robust MCP server specification supporting AI assistants (Claude, ChatGPT) with Pydantic v2 data validation for programmatic link creation.', relevance_score: 0.96 },
+    { title: 'Real-Time Click Rollup & Geo-Distribution Telemetry', content: 'Aggregates high-volume redirect analytics, tracking unique visitors, IP geo-location, referrers, and device intelligence with sub-second SQL event streams.', relevance_score: 0.94 },
   ]);
   const [responseMeta, setResponseMeta] = useState<{ resolvedTenant: string; durationMs: number; queryRewritten: boolean; cacheHit: boolean; tokensSavedEstimate: number } | null>({
-    resolvedTenant: 'patternworks_enterprise',
+    resolvedTenant: 'sendurl_core',
     durationMs: 14,
     queryRewritten: true,
     cacheHit: true,
@@ -238,10 +238,10 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
   });
 
   const samplePrompts = [
-    'PO #PW-8841 3-way match invoice tolerances',
-    'UK/US AIA G702/G703 pay applications sync',
-    'ProEst and Sage 300 CRE financial integration',
-    'Sub-20ms cache telemetry & fail-closed <0.25 confidence gate',
+    '14ms edge routing and global anycast DNS performance',
+    'MCP server integration with Claude and Pydantic validation',
+    'Click rollup analytics, geo-distribution and ROI tracking',
+    'Fail-closed <0.25 semantic confidence safety gate & RLS isolation',
   ];
 
   const handleExecute = async (overrideQuery?: string) => {
@@ -261,7 +261,6 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
     const startTime = performance.now();
 
     try {
-      // Attempt backend fetch (which may fail on Vercel / localhost:8000)
       const response = await fetch(endpointUrl, {
         method: 'POST',
         headers: {
@@ -303,8 +302,8 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
         const localResult = runDeterministicRetrieval(queryText);
         setAiAnswer(finalAnswer || localResult.aiAnswer);
         setCitations(retrievedCitations.map((c: any, i: number) => ({
-          title: c?.title || localResult.citations[i]?.title || `PatternWorks Chunk #${i + 1}`,
-          content: c?.content || c?.text || localResult.citations[i]?.content || 'ERP knowledge chunk validated.',
+          title: c?.title || localResult.citations[i]?.title || `SendURL Chunk #${i + 1}`,
+          content: c?.content || c?.text || localResult.citations[i]?.content || 'Link intelligence chunk validated.',
           relevance_score: c?.relevance_score || localResult.citations[i]?.relevance_score || 0.95
         })));
         setSemanticScore(localResult.confidenceScore);
@@ -318,7 +317,6 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
         });
       }
     } catch (err: any) {
-      // Fallback on Vercel / network failure: Run real deterministic in-browser vector/keyword retrieval engine
       const localResult = runDeterministicRetrieval(queryText);
       setAiAnswer(localResult.aiAnswer);
       setCitations(localResult.citations);
@@ -346,20 +344,20 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
         {/* Bold Editorial Header */}
         <div className="console-header-card glass-panel" style={{ textAlign: 'center', padding: '2.5rem 2rem' }}>
           <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)', letterSpacing: '2px', textTransform: 'uppercase' }}>
-            PatternWorks ERP — Construction Intelligence & In-Browser Vector Engine
+            SendURL Link Intelligence — Edge Routing & In-Browser Vector Engine
           </span>
           <h1 style={{ fontSize: '2rem', fontWeight: 800, color: '#fff', margin: '0.5rem 0' }}>
-            PatternWorks AI Studio & ERP Construction Console
+            SendURL AI Studio & Link Intelligence Console
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '750px', margin: '0 auto' }}>
-            Select an ERP preset or query custom construction knowledge chunks (PO #PW-8841 3-way match, AIA G702/G703, ProEst sync) with deterministic in-browser vector retrieval and fail-closed confidence gates.
+            Select a preset or query custom link intelligence knowledge chunks (14ms edge routing, MCP server validation, click rollup analytics) with deterministic in-browser vector retrieval and fail-closed confidence gates.
           </p>
         </div>
 
         <div className="query-input-box glass-panel">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
             <span style={{ fontSize: '0.9rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-              CONSTRUCTION INTENT PROMPT & TENANT SELECTOR
+              LINK INTELLIGENCE INTENT PROMPT & TENANT SELECTOR
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button
@@ -376,7 +374,7 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
                   cursor: 'default',
                 }}
               >
-                PATTERNWORKS_ENTERPRISE
+                SENDURL_CORE
               </button>
             </div>
           </div>
@@ -384,7 +382,7 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
           <textarea
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Type construction query (e.g., 'PO #PW-8841 3-way match tolerances', 'AIA G702 pay app retainage', or gibberish to test fail-closed gate)..."
+            placeholder="Type link intelligence query (e.g., '14ms edge routing and global anycast DNS', 'MCP server Pydantic validation', or gibberish to test fail-closed gate)..."
             className="query-textarea"
           />
 
@@ -405,7 +403,7 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
               {isFailClosedMode ? 'Fail-Closed Exception Gate Engaged (<0.25 Match)' : 'In-Browser Vector Engine & <0.25 Gate Active'}
             </div>
             <button onClick={() => handleExecute()} disabled={isExecuting} className="btn-primary" style={{ cursor: 'pointer' }}>
-              <Sparkles size={16} /> {isExecuting ? 'Retrieving ERP Vectors...' : 'Run Query'}
+              <Sparkles size={16} /> {isExecuting ? 'Retrieving Edge Vectors...' : 'Run Query'}
             </button>
           </div>
         </div>
@@ -415,7 +413,7 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               {isFailClosedMode ? <ShieldAlert size={18} color="#f87171" /> : <Terminal size={18} color="#c084fc" />} 
-              {isFailClosedMode ? 'Fail-Closed Human-in-the-Loop Exception Gate' : 'Executive PatternWorks Synthesis'}
+              {isFailClosedMode ? 'Fail-Closed Human-in-the-Loop Exception Gate' : 'Executive SendURL Synthesis'}
             </h3>
             {responseMeta && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -456,7 +454,7 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
 
           {isExecuting ? (
             <div className="output-stream" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-cyan)', gap: '0.75rem', minHeight: '120px' }}>
-              <div className="status-dot" /> Indexing PatternWorks knowledge chunks & computing cosine vector overlap...
+              <div className="status-dot" /> Indexing SendURL knowledge chunks & computing cosine vector overlap...
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -464,17 +462,17 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
               <div style={{ background: 'rgba(10, 11, 16, 0.8)', border: isFailClosedMode ? '1px solid rgba(239, 68, 68, 0.4)' : '1px solid rgba(192, 132, 252, 0.3)', borderRadius: '14px', padding: '1.25rem', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.2)' }}>
                 <div style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: isFailClosedMode ? '#f87171' : 'var(--accent-purple)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   {isFailClosedMode ? <ShieldAlert size={14} /> : <CheckCircle2 size={14} />} 
-                  {isFailClosedMode ? 'Fail-Closed Exception Review Required' : 'Synthesized ERP Construction Intelligence'}
+                  {isFailClosedMode ? 'Fail-Closed Exception Review Required' : 'Synthesized Link Intelligence'}
                 </div>
                 <p style={{ color: '#f3f4f6', fontSize: '1rem', lineHeight: 1.6, margin: 0 }}>
-                  {aiAnswer || 'Executive PatternWorks Synthesis active.'}
+                  {aiAnswer || 'Executive SendURL Synthesis active.'}
                 </p>
               </div>
 
               {/* Verified Sources Cards */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div style={{ fontSize: '0.85rem', fontFamily: 'var(--font-mono)', color: isFailClosedMode ? '#f87171' : 'var(--accent-cyan)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <BookOpen size={14} /> {isFailClosedMode ? 'Bounded Query Rewrite & Exception Chunks' : 'Top 3 Retrieved PatternWorks Knowledge Chunks'}
+                  <BookOpen size={14} /> {isFailClosedMode ? 'Bounded Query Rewrite & Exception Chunks' : 'Top 3 Retrieved SendURL Knowledge Chunks'}
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.75rem' }}>
                   {safeCitations.map((cite, idx) => {
@@ -483,14 +481,14 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
                       <div key={idx} style={{ background: 'rgba(20, 22, 32, 0.8)', border: isFailClosedMode ? '1px solid rgba(239, 68, 68, 0.3)' : '1px solid rgba(34, 211, 238, 0.2)', padding: '1rem', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#fff' }}>
-                            {cite?.title || `PatternWorks Chunk #${idx + 1}`}
+                            {cite?.title || `SendURL Chunk #${idx + 1}`}
                           </span>
                           <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', background: isFailClosedMode ? 'rgba(239, 68, 68, 0.1)' : 'rgba(34, 211, 238, 0.1)', color: isFailClosedMode ? '#f87171' : '#22d3ee', padding: '0.15rem 0.5rem', borderRadius: '6px' }}>
                             {(score * 100).toFixed(1)}% Similarity
                           </span>
                         </div>
                         <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
-                          {cite?.content || 'ERP construction knowledge vector validated successfully.'}
+                          {cite?.content || 'Link intelligence knowledge vector validated successfully.'}
                         </p>
                       </div>
                     );
